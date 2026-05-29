@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ChiaviniK — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080a0c;
+    --bg-surface: #0e1115;
+    --bg-card: #111418;
+    --border: rgba(255,255,255,0.06);
+    --border-hover: rgba(255,255,255,0.14);
+    --accent: #00d4a0;
+    --accent-dim: rgba(0,212,160,0.08);
+    --accent-dim2: rgba(0,212,160,0.15);
+    --text-primary: #e8eaed;
+    --text-secondary: #8a9099;
+    --text-muted: #4a5060;
+    --font-display: 'Syne', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --py: #3776ab;
+    --html: #e34c26;
+    --js: #f0db4f;
+    --css: #264de4;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── grid noise overlay ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,160,0.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,160,0.015) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3rem;
+    height: 60px;
+    background: rgba(8,10,12,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ─── SECTIONS ─── */
+  section {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 3rem;
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 60px;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+
+  .hero-name .accent { color: var(--accent); }
+
+  .hero-role {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--text-secondary);
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-role .bracket { color: var(--accent); }
+
+  .hero-bio {
+    max-width: 520px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 3rem;
+    border-left: 2px solid var(--accent);
+    padding-left: 1.25rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #080a0c;
+    border: 1px solid var(--accent);
+    font-weight: 500;
+  }
+
+  .btn-primary:hover { background: #00bfac; border-color: #00bfac; }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-hover);
+  }
+
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .stat-number {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    padding-top: 6rem;
+  }
+
+  .section-num {
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ─── SKILLS ─── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 6rem;
+  }
+
+  .skill-card {
+    background: var(--bg-card);
+    padding: 1.75rem;
+    transition: background 0.2s;
+  }
+
+  .skill-card:hover { background: var(--bg-surface); }
+
+  .skill-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+  }
+
+  .skill-icon.py { background: rgba(55,118,171,0.15); color: #3776ab; }
+  .skill-icon.html { background: rgba(227,76,38,0.15); color: #e34c26; }
+  .skill-icon.js { background: rgba(240,219,79,0.15); color: #c9a800; }
+  .skill-icon.bi { background: rgba(243,143,56,0.15); color: #f39038; }
+  .skill-icon.ds { background: rgba(0,212,160,0.12); color: var(--accent); }
+
+  .skill-name {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .skill-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 1rem;
+  }
+
+  .tag {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 3px;
+    border: 1px solid var(--border-hover);
+    color: var(--text-muted);
+  }
+
+  /* ─── PROJECTS ─── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 6rem;
+  }
+
+  .project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.75rem;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .project-card:hover { border-color: var(--border-hover); background: var(--bg-surface); }
+  .project-card:hover::before { opacity: 1; }
+
+  .project-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .project-icon {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .project-link {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 3px;
+    transition: all 0.2s;
+  }
+
+  .project-link:hover { color: var(--accent); border-color: var(--accent); }
+
+  .project-name {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .project-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .lang-dot {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .dot.py { background: #3776ab; }
+  .dot.html { background: #e34c26; }
+  .dot.js { background: #f0db4f; }
+  .dot.css { background: #264de4; }
+
+  .project-stars {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* ─── FEATURED ─── */
+  .featured-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 6rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .featured-content {
+    padding: 2.5rem;
+    border-right: 1px solid var(--border);
+  }
+
+  .featured-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(0,212,160,0.3);
+    padding: 4px 10px;
+    border-radius: 3px;
+    margin-bottom: 1.25rem;
+  }
+
+  .featured-title {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .featured-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    margin-bottom: 1.75rem;
+  }
+
+  .featured-tech {
+    display: flex;
+    flex-direction: column;
+    padding: 2.5rem;
+    gap: 1.25rem;
+  }
+
+  .tech-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .tech-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .tech-bar-wrap {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .tech-bar {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    opacity: 0.7;
+  }
+
+  .tech-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .tech-name { font-size: 12px; color: var(--text-secondary); }
+  .tech-pct { font-size: 11px; color: var(--text-muted); }
+
+  /* ─── CONTACT ─── */
+  .contact-block {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-card);
+    padding: 3rem;
+    margin-bottom: 6rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .contact-left { max-width: 500px; }
+
+  .contact-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+  }
+
+  .contact-sub {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-handle {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* ─── CURSOR GLOW ─── */
+  .cursor-glow {
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,160,0.04) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    transform: translate(-50%, -50%);
+    transition: left 0.08s, top 0.08s;
+  }
+
+  /* ─── SCROLL FADE ─── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 0 1.5rem; }
+    nav .nav-links { display: none; }
+    section { padding: 0 1.5rem; }
+    .hero-stats { gap: 1.5rem; }
+    .featured-card { grid-template-columns: 1fr; }
+    .featured-content { border-right: none; border-bottom: 1px solid var(--border); }
+    .contact-block { flex-direction: column; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="glow"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Chiavini<span>K</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">Sobre</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projetos</a></li>
+    <li><a href="#contact">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-label">disponível para colaboração</div>
+
+  <h1 class="hero-name">
+    Chiavini<span class="accent">K</span>
+  </h1>
+
+  <p class="hero-role">
+    <span class="bracket">[</span>&nbsp;
+    Data Science · Python · Web Dev&nbsp;
+    <span class="bracket">]</span>
+  </p>
+
+  <p class="hero-bio" id="about">
+    Desenvolvedor e entusiasta de dados. Combino análise estatística,
+    machine learning e desenvolvimento web para construir soluções que
+    transformam dados brutos em insights acionáveis. Atualmente com
+    71 repositórios públicos e sempre em modo de aprendizado.
+    <br /><br />
+    🖖 Focusing.
+  </p>
+
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="https://github.com/ChiaviniK" target="_blank">
+      ↗ GitHub
+    </a>
+    <a class="btn btn-ghost" href="#projects">
+      Ver Projetos
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-number">71</span>
+      <span class="stat-label">Repositórios</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">21</span>
+      <span class="stat-label">Seguidores</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">2★</span>
+      <span class="stat-label">Stars recebidas</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number">∞</span>
+      <span class="stat-label">Commits feitos</span>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header fade-in">
+    <span class="section-num">01 /</span>
+    <h2 class="section-title">Stack</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="skills-grid fade-in">
+    <div class="skill-card">
+      <div class="skill-icon py">Py</div>
+      <div class="skill-name">Python</div>
+      <p class="skill-desc">Linguagem principal. Análise de dados, automações e scripts de Machine Learning.</p>
+      <div class="skill-tags">
+        <span class="tag">Pandas</span>
+        <span class="tag">Scikit-learn</span>
+        <span class="tag">Matplotlib</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon ds">DS</div>
+      <div class="skill-name">Data Science</div>
+      <p class="skill-desc">Estatística aplicada, regressão linear, análise exploratória com datasets reais.</p>
+      <div class="skill-tags">
+        <span class="tag">Regressão</span>
+        <span class="tag">EDA</span>
+        <span class="tag">Kaggle</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon html">ht</div>
+      <div class="skill-name">HTML / CSS</div>
+      <p class="skill-desc">Desenvolvimento de interfaces web com semântica e estilização responsiva.</p>
+      <div class="skill-tags">
+        <span class="tag">HTML5</span>
+        <span class="tag">CSS3</span>
+        <span class="tag">Responsivo</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon js">JS</div>
+      <div class="skill-name">JavaScript</div>
+      <p class="skill-desc">Lógica de frontend, manipulação de DOM e consumo de APIs externas.</p>
+      <div class="skill-tags">
+        <span class="tag">ES6+</span>
+        <span class="tag">Fetch API</span>
+        <span class="tag">DOM</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon bi">BI</div>
+      <div class="skill-name">Power BI</div>
+      <p class="skill-desc">Visualização de dados e dashboards analíticos para apoio à decisão.</p>
+      <div class="skill-tags">
+        <span class="tag">DAX</span>
+        <span class="tag">Dashboards</span>
+        <span class="tag">Reports</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon" style="background:rgba(100,100,100,0.12);color:#888">Gi</div>
+      <div class="skill-name">Git / GitHub</div>
+      <p class="skill-desc">Versionamento, pull requests e colaboração open-source com 71+ repos públicos.</p>
+      <div class="skill-tags">
+        <span class="tag">Git</span>
+        <span class="tag">GitHub</span>
+        <span class="tag">CI</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PROJECT -->
+<section>
+  <div class="section-header fade-in">
+    <span class="section-num">02 /</span>
+    <h2 class="section-title">Destaque</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="featured-card fade-in">
+    <div class="featured-content">
+      <span class="featured-badge">Projeto Featured</span>
+      <h3 class="featured-title">Regressão Linear com Scikit-learn</h3>
+      <p class="featured-desc">
+        Implementação end-to-end de um modelo de regressão linear para prever
+        notas com base em horas de estudo. O pipeline cobre carregamento de CSV
+        com Pandas, treinamento com Scikit-learn, exibição dos coeficientes
+        (β₀, β₁) e visualização gráfica com Matplotlib — base sólida para
+        qualquer projeto de Data Science supervisionado.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://github.com/ChiaviniK/regressaolinear" target="_blank">↗ Ver código</a>
+      </div>
+    </div>
+
+    <div class="featured-tech">
+      <p class="tech-label">Composição de tecnologias</p>
+
+      <div class="tech-item">
+        <div class="tech-row">
+          <span class="tech-name">Python</span>
+          <span class="tech-pct">100%</span>
+        </div>
+        <div class="tech-bar-wrap">
+          <div class="tech-bar" style="width:100%"></div>
+        </div>
+      </div>
+
+      <div class="tech-item">
+        <div class="tech-row">
+          <span class="tech-name">Scikit-learn</span>
+          <span class="tech-pct">core ML</span>
+        </div>
+        <div class="tech-bar-wrap">
+          <div class="tech-bar" style="width:85%;opacity:0.55"></div>
+        </div>
+      </div>
+
+      <div class="tech-item">
+        <div class="tech-row">
+          <span class="tech-name">Pandas</span>
+          <span class="tech-pct">data I/O</span>
+        </div>
+        <div class="tech-bar-wrap">
+          <div class="tech-bar" style="width:70%;opacity:0.4"></div>
+        </div>
+      </div>
+
+      <div class="tech-item">
+        <div class="tech-row">
+          <span class="tech-name">Matplotlib</span>
+          <span class="tech-pct">viz</span>
+        </div>
+        <div class="tech-bar-wrap">
+          <div class="tech-bar" style="width:55%;opacity:0.3"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:auto; padding-top: 1.5rem; border-top: 1px solid var(--border);">
+        <p class="tech-label" style="margin-bottom:0.5rem">conceitos aplicados</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          <span class="tag">Supervisionado</span>
+          <span class="tag">LinearRegression</span>
+          <span class="tag">coef_ / intercept_</span>
+          <span class="tag">predict()</span>
+          <span class="tag">scatter plot</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALL PROJECTS -->
+<section id="projects">
+  <div class="section-header fade-in">
+    <span class="section-num">03 /</span>
+    <h2 class="section-title">Projetos</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="projects-grid">
+
+    <div class="project-card fade-in">
+      <div class="project-header">
+        <span class="project-icon">🪐</span>
+        <a class="project-link" href="https://github.com/ChiaviniK/clima_marte" target="_blank">↗ repo</a>
+      </div>
+      <h3 class="project-name">Clima de Marte</h3>
+      <p class="project-desc">
+        Análise estatística de dados climáticos reais de Marte (dataset Kaggle).
+        Aplica Média, Mediana e Moda com Pandas, incluindo filtros condicionais
+        por mês marciano — guia prático para iniciantes em Data Science.
+      </p>
+      <div class="project-footer">
+        <div class="lang-dot">
+          <span class="dot py"></span>
+          Python
+        </div>
+        <span class="project-stars">★ 1</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-header">
+        <span class="project-icon">📈</span>
+        <a class="project-link" href="https://github.com/ChiaviniK/regressaolinear" target="_blank">↗ repo</a>
+      </div>
+      <h3 class="project-name">Regressão Linear</h3>
+      <p class="project-desc">
+        Modelo preditivo treinado com Scikit-learn para prever notas
+        a partir de horas de estudo. Pipeline completo: ingestão CSV →
+        treino → coeficientes → visualização scatter.
+      </p>
+      <div class="project-footer">
+        <div class="lang-dot">
+          <span class="dot py"></span>
+          Python
+        </div>
+        <span class="project-stars">★ 1</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-header">
+        <span class="project-icon">⚡</span>
+        <a class="project-link" href="https://github.com/ChiaviniK/pokemonAula" target="_blank">↗ repo</a>
+      </div>
+      <h3 class="project-name">Pokémon Aula</h3>
+      <p class="project-desc">
+        Projeto web interativo desenvolvido com HTML, CSS e JavaScript.
+        Consome dados de Pokémon e exibe em interface dinâmica — excelente
+        exercício de consumo de API REST e manipulação de DOM.
+      </p>
+      <div class="project-footer">
+        <div class="lang-dot" style="gap:10px">
+          <span style="display:flex;align-items:center;gap:5px"><span class="dot html"></span>HTML</span>
+          <span style="display:flex;align-items:center;gap:5px"><span class="dot js"></span>JS</span>
+          <span style="display:flex;align-items:center;gap:5px"><span class="dot css"></span>CSS</span>
+        </div>
+        <span class="project-stars">★ 0</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-header">
+        <span class="project-icon">📊</span>
+        <a class="project-link" href="https://github.com/ChiaviniK/dados" target="_blank">↗ repo</a>
+      </div>
+      <h3 class="project-name">Dados — Power BI</h3>
+      <p class="project-desc">
+        Repositório de estudo de Power BI com foco em importação e
+        transformação de datasets. Base para construção de dashboards
+        analíticos e relatórios visuais interativos.
+      </p>
+      <div class="project-footer">
+        <div class="lang-dot">
+          <span class="dot" style="background:#f39038"></span>
+          Power BI
+        </div>
+        <span class="project-stars">★ 0</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in">
+      <div class="project-header">
+        <span class="project-icon">📥</span>
+        <a class="project-link" href="https://github.com/ChiaviniK/import-de-dados-com-python" target="_blank">↗ repo</a>
+      </div>
+      <h3 class="project-name">Import de Dados com Python</h3>
+      <p class="project-desc">
+        Guia prático de importação de datasets com Python. Cobre múltiplos
+        formatos e fontes, com foco em Pandas como ferramenta central
+        de ingestão e inspeção de dados.
+      </p>
+      <div class="project-footer">
+        <div class="lang-dot">
+          <span class="dot py"></span>
+          Python
+        </div>
+        <span class="project-stars">★ 1</span>
+      </div>
+    </div>
+
+    <div class="project-card fade-in" style="border-style: dashed; opacity: 0.5; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 200px;">
+      <div style="font-size: 24px; margin-bottom: 0.75rem;">+</div>
+      <p style="font-size: 12px; color: var(--text-muted);">66 repositórios adicionais no GitHub</p>
+      <a class="btn btn-ghost" href="https://github.com/ChiaviniK?tab=repositories" target="_blank" style="margin-top:1rem; font-size:11px">
+        Ver todos ↗
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header fade-in">
+    <span class="section-num">04 /</span>
+    <h2 class="section-title">Contato</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="contact-block fade-in">
+    <div class="contact-left">
+      <h3 class="contact-title">Vamos construir algo juntos?</h3>
+      <p class="contact-sub">
+        Aberto a oportunidades em Data Science, desenvolvimento Python e projetos
+        de análise de dados. Se você tem um desafio interessante, me chama.
+      </p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0.75rem;flex-shrink:0">
+      <a class="btn btn-primary" href="https://github.com/ChiaviniK" target="_blank">↗ GitHub</a>
+      <a class="btn btn-ghost" href="mailto:contato@chiavinik.dev">✉ Email</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2026 ChiaviniK. Feito com precisão.</span>
+  <span class="footer-handle">github.com/ChiaviniK</span>
+</footer>
+
+<script>
+  const glow = document.getElementById('glow');
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
